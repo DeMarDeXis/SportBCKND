@@ -1,0 +1,15 @@
+services:
+  db_postgres_local:
+    image: postgres:15-bullseye
+    container_name: db_postgres
+    environment:
+      POSTGRES_PASSWORD: 'qwerty'
+    ports:
+      - "5432:5432"
+    volumes:
+      - local-memory-db:/var/lib/postgresql/data
+    profiles:
+      - local
+
+volumes:
+  local-memory-db:

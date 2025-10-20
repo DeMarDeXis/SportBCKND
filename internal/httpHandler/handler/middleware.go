@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"errors"
+	"github.com/DeMarDeXis/VProj/internal/httpHandler/handler/httplib"
 	"net/http"
 	"strings"
 )
@@ -16,19 +17,19 @@ func (h *Handler) userIdentity(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		header := r.Header.Get(authHeader)
 		if header == "" {
-			newErrorResponse(w, h.logg, http.StatusUnauthorized, "empty auth header")
+			httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, "empty auth header")
 			return
 		}
 
 		headerParts := strings.Split(header, " ")
 		if len(headerParts) != 2 {
-			newErrorResponse(w, h.logg, http.StatusUnauthorized, "invalid auth header")
+			httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, "invalid auth header")
 			return
 		}
 
 		userID, err := h.service.Auth.ParseToken(headerParts[1])
 		if err != nil {
-			newErrorResponse(w, h.logg, http.StatusUnauthorized, err.Error())
+			httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, err.Error())
 			return
 		}
 

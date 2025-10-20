@@ -2,13 +2,14 @@ package handler
 
 import (
 	"encoding/json"
+	"github.com/DeMarDeXis/VProj/internal/httpHandler/handler/httplib"
 	"net/http"
 )
 
 func (h *Handler) getNBATeams(w http.ResponseWriter, r *http.Request) {
 	teams, err := h.service.NBAList.GetTeams()
 	if err != nil {
-		newErrorResponse(w, h.logg, http.StatusInternalServerError, err.Error())
+		httplib.NewErrorResponse(w, h.logg, http.StatusInternalServerError, err.Error())
 		return
 	}
 

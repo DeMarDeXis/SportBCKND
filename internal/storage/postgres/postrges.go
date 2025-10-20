@@ -22,7 +22,7 @@ const (
 )
 
 type StorageConfig struct {
-	Host     string `yaml:"host" env-default:"192.168.99.101"`
+	Host     string `yaml:"host" env-default:"localhost"`
 	Port     string `yaml:"port" env-default:"5432"`
 	Username string `yaml:"username" env-default:"postgres"`
 	Password string `yaml:"password"`
@@ -32,7 +32,6 @@ type StorageConfig struct {
 
 func New(cfg StorageConfig, logg *slog.Logger) (*sqlx.DB, error) {
 	db, err := sqlx.Open(DBName, builderConnectionString(cfg))
-	fmt.Println(builderConnectionString(cfg)) // TODO: Delete
 	if err != nil {
 		logg.Error("failed to open db connection", slog.Any("error", err), slog.String("connection_string", builderConnectionString(cfg)))
 		return nil, fmt.Errorf("sqlx.Open - %w", err)
