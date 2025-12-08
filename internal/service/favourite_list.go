@@ -1,6 +1,9 @@
 package service
 
-import "github.com/DeMarDeXis/VProj/internal/storage"
+import (
+	"github.com/DeMarDeXis/VProj/internal/model"
+	"github.com/DeMarDeXis/VProj/internal/storage"
+)
 
 type FavouriteListService struct {
 	storage storage.FavouriteList
@@ -18,4 +21,8 @@ func (f *FavouriteListService) AddTeam(userID int, teamID int) (int, error) {
 
 func (f *FavouriteListService) DeleteTeam(userID int, teamID int) (int, error) {
 	return f.storage.DeleteTeam(userID, teamID)
+}
+
+func (f *FavouriteListService) GetTeamsByUser(userID int) ([]model.NHLTeamsOutput, error) {
+	return f.storage.GetTeamsByUser(userID)
 }

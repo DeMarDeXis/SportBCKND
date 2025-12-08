@@ -25,9 +25,9 @@ type StorageConfig struct {
 	Host     string `yaml:"host" env-default:"localhost"`
 	Port     string `yaml:"port" env-default:"5432"`
 	Username string `yaml:"username" env-default:"postgres"`
-	Password string `yaml:"password"`
+	Password string `yaml:"password" env:"DB_PASSWORD"`
 	DBName   string `yaml:"dbname" env-default:"postgres"`
-	SSLMode  string `yaml:"sslmode" env-default:"disable"`
+	SSLMode  string `yaml:"ssl_mode" env-default:"disable"`
 }
 
 func New(cfg StorageConfig, logg *slog.Logger) (*sqlx.DB, error) {

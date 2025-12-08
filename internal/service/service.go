@@ -9,12 +9,15 @@ import (
 type Auth interface {
 	CreateUser(user model.User) (int, error)
 	GenerateToken(username, password string) (string, error)
-	ParseToken(token string) (int, error)
+	ParseToken(accessToken string) (*TokenInfo, error)
+	CreateRequestToAdminQueue(userID int, admin model.Admin) (int, error)
+	GetAllAdminRequests() ([]model.UserAdminData, error)
 }
 
 type FavouriteList interface {
 	AddTeam(userID int, teamID int) (int, error)
 	DeleteTeam(userID int, teamID int) (int, error)
+	GetTeamsByUser(userID int) ([]model.NHLTeamsOutput, error)
 }
 
 type NHLList interface {

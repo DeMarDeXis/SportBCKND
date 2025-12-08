@@ -5,8 +5,9 @@ import (
 	"github.com/DeMarDeXis/VProj/internal/httpHandler/handler/leagues/nhl"
 	mwlogger "github.com/DeMarDeXis/VProj/internal/httpHandler/handler/middleware/logger"
 	"github.com/DeMarDeXis/VProj/internal/service"
-	"github.com/go-chi/chi"
+	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	httpSwagger "github.com/swaggo/http-swagger"
 	"log/slog"
 	"net/http"
 )
@@ -14,6 +15,8 @@ import (
 type authHTTPMethods interface {
 	SignUp(w http.ResponseWriter, r *http.Request)
 	SignIn(w http.ResponseWriter, r *http.Request)
+	CreateRequestToAdminQueue(w http.ResponseWriter, r *http.Request)
+	GetAllAdminRequests(w http.ResponseWriter, r *http.Request)
 }
 
 type nhlHTTPMethods interface {
@@ -47,21 +50,36 @@ func (h *Handler) InitRoutes(logg *slog.Logger) chi.Router {
 
 	router.Use(mwlogger.New(logg))
 	router.Use(middleware.RequestID)
+	router.Use(middleware.RealIP)
 	router.Use(middleware.Recoverer)
 	router.Use(middleware.URLFormat)
-	router.Use(middleware.RealIP)
+
+	router.Get("/swagger/*", httpSwagger.Handler(
+		httpSwagger.URL("http://localhost:8080/swagger/doc.json"),
+	))
 
 	//---------- It's block has been described in the comment-------------
 	router.Route("/auth", func(r chi.Router) {
 		r.Post("/sign-up", h.authHTTPMethods.SignUp)
 		r.Post("/sign-in", h.authHTTPMethods.SignIn)
+		r.Route("/admin", func(rAdmin chi.Router) {
+			rAdmin.Use(h.userIdentity)
+			rAdmin.Post("/c_rqst_admin_queue", h.authHTTPMethods.CreateRequestToAdminQueue) // TODO: describe
+			rAdmin.Route("/admin_actions", func(rAdminActions chi.Router) {
+				rAdminActions.Use(h.adminIdentity)
+				rAdminActions.Get("/get_all_requests", h.authHTTPMethods.GetAllAdminRequests)
+			})
+		})
 	})
 
 	router.Route("/app", func(r chi.Router) {
 		r.Use(h.userIdentity)
 		// It's block has been described in the comment
-		r.Post("/add_favourite_team/{id}", h.addTeamFavourite)      // TODO: test and move in to separate handler
-		r.Delete("/del_favourite_team/{id}", h.deleteTeamFavourite) // TODO: test and move in to separate handler
+		r.Route("/favourite_teams", func(routeFavourite chi.Router) {
+			routeFavourite.Post("/add_team/{id}", h.addTeamFavourite)      // TODO: test
+			routeFavourite.Delete("/del_team/{id}", h.deleteTeamFavourite) // TODO: test
+			routeFavourite.Get("/get_teams", h.getFavouriteTeamsByUser)    // TODO: test
+		})
 		r.Route("/nhl", func(nhlRout chi.Router) {
 			nhlRout.Get("/teams", h.nhlHTTPMethods.GetNHLTeams)
 			nhlRout.Get("/team/{id}", h.nhlHTTPMethods.GetNHLTeam)

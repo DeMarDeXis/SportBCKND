@@ -11,5 +11,140 @@ services:
     profiles:
       - local
 
+  db_postgres_dev:
+    image: postgres:15-bullseye
+    container_name: ${DB_HOST}
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dev-memory-db:/var/lib/postgresql/data
+    networks:
+      - default
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - dev
+
+  backend_dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: sport_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      db_postgres_dev:
+        condition: service_healthy
+    networks:
+      - default
+    env_file:
+      - .dev.env
+    environment:
+      CONFIG_PATH: /app/config/dev.yaml
+    volumes:
+      - ./config:/app/config
+    restart: unless-stopped
+    profiles:
+      - dev
+
+  migrator_dev:
+    image: migrate/migrate
+    depends_on:
+      db_postgres_dev:
+        condition: service_healthy
+    volumes:
+      - ./storage/migrations:/migrations
+    command:
+      -path=/migrations
+      -database=postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${SSL_MODE}
+      up
+    networks:
+      - default
+    profiles:
+      - dev
+
+  postgres_prod_db:
+    build: postgres:15-bullseye
+    container_name: sport_postgres_prod
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-prod-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+    networks:
+      - sport_thunder_network
+    profiles:
+      - prod
+
+  backend_prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sport_backend_prod
+    depends_on:
+      postgres_prod_db:
+        condition: service_healthy
+    environment:
+      APP_ENV: prod
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8080:8080"
+    networks:
+      - sport_thunder_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+    profiles:
+      - prod
+
+  migrator_prod:
+    image: migrate/migrate
+    depends_on:
+      postgres_prod_db:
+        condition: service_healthy
+    volumes:
+      - ./storage/migrations:/migrations
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      SSL_MODE: ${SSL_MODE}
+    command:
+      - -path=/migrations
+      - -database=postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${SSL_MODE}
+      - up
+    networks:
+      - sport_thunder_network
+    profiles:
+      - prod
+
 volumes:
   local-memory-db:
+  dev-memory-db:
+  postgres-prod-db-data:
+
+networks:
+  default:
+    name: local-dev-network
+  sport_thunder_network:
+    driver: bridge

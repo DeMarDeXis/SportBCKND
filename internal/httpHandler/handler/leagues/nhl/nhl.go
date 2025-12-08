@@ -27,7 +27,7 @@ func New(service service.NHLList, logg *slog.Logger) *NationalHockeyLeagueHTTP {
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.NHLTeamsOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/teams [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLTeams(w http.ResponseWriter, r *http.Request) {
 	teams, err := h.service.GetTeams()
@@ -46,7 +46,8 @@ func (h *NationalHockeyLeagueHTTP) GetNHLTeams(w http.ResponseWriter, r *http.Re
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} model.NHLTeamsOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id} [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLTeam(w http.ResponseWriter, r *http.Request) {
 	idTeam, err := strconv.Atoi(chi.URLParam(r, "id"))
@@ -71,7 +72,7 @@ func (h *NationalHockeyLeagueHTTP) GetNHLTeam(w http.ResponseWriter, r *http.Req
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.TeamRosterDBOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/players [get]
 func (h *NationalHockeyLeagueHTTP) GetPlayers(w http.ResponseWriter, r *http.Request) {
 	roster, err := h.service.GetAllRoster()
@@ -90,7 +91,8 @@ func (h *NationalHockeyLeagueHTTP) GetPlayers(w http.ResponseWriter, r *http.Req
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.TeamRosterDBOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id}/roster [get]
 func (h *NationalHockeyLeagueHTTP) GetPlayersByTeam(w http.ResponseWriter, r *http.Request) {
 	teamID, err := strconv.Atoi(chi.URLParam(r, "id"))
@@ -115,13 +117,13 @@ func (h *NationalHockeyLeagueHTTP) GetPlayersByTeam(w http.ResponseWriter, r *ht
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/schedule [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLSchedule(w http.ResponseWriter, r *http.Request) {
 	schedule, err := h.service.GetSchedule()
 	if err != nil {
 		httplib.NewErrorResponse(w, h.logg, http.StatusInternalServerError, err.Error())
-		return
+		//return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
@@ -134,7 +136,8 @@ func (h *NationalHockeyLeagueHTTP) GetNHLSchedule(w http.ResponseWriter, r *http
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id}/schedule [get]
 func (h *NationalHockeyLeagueHTTP) GetScheduleByTeam(w http.ResponseWriter, r *http.Request) {
 	teamID, err := strconv.Atoi(chi.URLParam(r, "id"))
@@ -159,7 +162,8 @@ func (h *NationalHockeyLeagueHTTP) GetScheduleByTeam(w http.ResponseWriter, r *h
 // @Tags NHL
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
-// @Failure 500 {object} httplib.NewErrorResponse
+// @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/schedule/last/{id} [get]
 func (h *NationalHockeyLeagueHTTP) GetLastNHLSchedule(w http.ResponseWriter, r *http.Request) {
 	count, err := strconv.Atoi(chi.URLParam(r, "id"))

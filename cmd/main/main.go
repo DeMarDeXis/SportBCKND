@@ -4,9 +4,10 @@ import (
 	"context"
 	"errors"
 	"flag"
+	_ "github.com/DeMarDeXis/VProj/docs"
 	"github.com/DeMarDeXis/VProj/internal/httpHandler/handler"
 	"github.com/DeMarDeXis/VProj/internal/service"
-	storage "github.com/DeMarDeXis/VProj/internal/storage"
+	"github.com/DeMarDeXis/VProj/internal/storage"
 	"github.com/DeMarDeXis/VProj/internal/storage/postgres"
 	"github.com/DeMarDeXis/VProj/pkg/config"
 	"github.com/DeMarDeXis/VProj/pkg/lib/logger/handler/slogpretty"
@@ -26,6 +27,11 @@ const (
 	envProduction  = "prod"
 )
 
+// @title SportThunder API
+// @version 1.0
+// @description This is a sport teams API server. [NHL, NBA, NFL, MLB]
+// @host localhost:8080
+// @BasePath /
 func main() {
 	// ParseFlag
 	var configPath = flag.String("config", "", "Path to config file(ex: -config=config/**configName**.yaml")
@@ -134,4 +140,13 @@ func setupPrettySlog() *slog.Logger {
 }
 
 // TODO: Necesito hacer un Tableau para equipos deportivos favoritos de los usuarios (11.05.25)
+// 		нужно исправить и добавить проверку уникальности
 // TODO: Think about errores when the query is empty. GET TEAMS IN STORAGE (13.06.2025)
+
+// TODO: dev/prod aren't debugged (23.10.2025)
+// TODO: fix env_prod (.env)
+
+// TODO[MAIN]: make the getter request_list_admins with "limit"
+
+// TODO: in SrvTTVGo\internal\service\auth.go may be error "empty env value"
+//		i should fix it making a check for empty env value
