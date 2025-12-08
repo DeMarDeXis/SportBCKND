@@ -2,6 +2,7 @@ package postgres
 
 import (
 	"fmt"
+	"github.com/DeMarDeXis/VProj/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -13,6 +14,7 @@ func NewFavouriteList(db *sqlx.DB) *FavouriteList {
 	return &FavouriteList{db: db}
 }
 
+// AddTeam it's storage method for adding team to favourite list
 func (f *FavouriteList) AddTeam(userID int, teamID int) (int, error) {
 	tx, err := f.db.Begin()
 	if err != nil {
@@ -33,6 +35,7 @@ func (f *FavouriteList) AddTeam(userID int, teamID int) (int, error) {
 	return id, nil
 }
 
+// DeleteTeam it's storage method for deleting team from favourite list
 func (f *FavouriteList) DeleteTeam(userID int, teamID int) (int, error) {
 	const op = "internal.storage.postgres.favouriteList.DeleteTeam"
 
@@ -55,4 +58,35 @@ func (f *FavouriteList) DeleteTeam(userID int, teamID int) (int, error) {
 	}
 
 	return id, nil
+}
+
+// GetTeamsByUser it's storage method for getting teams by user
+func (f *FavouriteList) GetTeamsByUser(userID int) ([]model.NHLTeamsOutput, error) {
+	const op = "internal.storage.postgres.favouriteList.GetTeamsByUser"
+
+	tx, err := f.db.Beginx()
+	if err != nil {
+		return nil, fmt.Errorf("in the %s \n error starting transaction: %v", op, err)
+	}
+
+	defer tx.Rollback()
+
+	var teams []model.NHLTeamsOutput
+	q := `SELECT t.id, t.img_url, t.abbreviation, t.name FROM users_teams ut 
+    JOIN teams t
+    ON ut.team_id = t.id
+    JOIN users u
+    ON ut.user_id = u.id
+    WHERE u.id = $1`
+
+	err = tx.Select(&teams, q, userID)
+	if err != nil {
+		return nil, fmt.Errorf("in the %s \n error selecting row from users_teams: %v", op, err)
+	}
+
+	if err := tx.Commit(); err != nil {
+		return nil, fmt.Errorf("in the %s \n error committing row into users_teams: %v", op, err)
+	}
+
+	return teams, nil
 }

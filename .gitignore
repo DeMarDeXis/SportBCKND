@@ -1,5 +1,12 @@
 .idea
-.env
 docs/*.txt
-config
+config/local.yaml
+config/dev.yaml
+.local.env
+.dev.env
+.env
+Dockerfile.dev
 Taskfile.yaml
+
+#temporary
+storage/

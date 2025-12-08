@@ -14,7 +14,7 @@ func New(logg *slog.Logger) func(next http.Handler) http.Handler {
 			slog.String("component", "middleware/logger"),
 		)
 
-		logg.Info("logger middleware enabled")
+		logg.Debug("logger middleware enabled")
 
 		fn := func(w http.ResponseWriter, r *http.Request) {
 			entry := logg.With(

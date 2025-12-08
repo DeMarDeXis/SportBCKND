@@ -3,12 +3,14 @@ package main
 import (
 	"context"
 	"errors"
-	"github.com/DeMarDeXis/VProj/internal/config"
+	"flag"
+	_ "github.com/DeMarDeXis/VProj/docs"
 	"github.com/DeMarDeXis/VProj/internal/httpHandler/handler"
-	"github.com/DeMarDeXis/VProj/internal/lib/logger/handler/slogpretty"
 	"github.com/DeMarDeXis/VProj/internal/service"
-	storage "github.com/DeMarDeXis/VProj/internal/storage"
+	"github.com/DeMarDeXis/VProj/internal/storage"
 	"github.com/DeMarDeXis/VProj/internal/storage/postgres"
+	"github.com/DeMarDeXis/VProj/pkg/config"
+	"github.com/DeMarDeXis/VProj/pkg/lib/logger/handler/slogpretty"
 	_ "github.com/lib/pq"
 	"log/slog"
 	"net/http"
@@ -19,13 +21,30 @@ import (
 	"time"
 )
 
+const (
+	envLocal       = "local"
+	envDevelopment = "dev"
+	envProduction  = "prod"
+)
+
+// @title SportThunder API
+// @version 1.0
+// @description This is a sport teams API server. [NHL, NBA, NFL, MLB]
+// @host localhost:8080
+// @BasePath /
 func main() {
-	cfg := config.InitConfig()
+	// ParseFlag
+	var configPath = flag.String("config", "", "Path to config file(ex: -config=config/**configName**.yaml")
+	flag.Parse()
 
-	logg := setupPrettySlogLocal()
+	// Init config
+	cfg := config.InitConfig(*configPath)
 
-	logg.Info("starting Diplom", slog.String("env", cfg.Env))
+	// Init/Check logg
+	logg := setupLogger(cfg.Env)
+	logg.Info("Project was launched", slog.String("env", cfg.Env))
 
+	//Init db
 	db, err := postgres.New(postgres.StorageConfig{
 		Host:     cfg.StorageConfig.Host,
 		Port:     cfg.StorageConfig.Port,
@@ -39,14 +58,21 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Init methods for all layers in app
 	storageInit := storage.NewStorage(db)
-	logg.Info("db connected")
+	logg.Debug("db connected",
+		slog.String("host", cfg.StorageConfig.Host),
+		slog.String("port", cfg.StorageConfig.Port),
+		slog.String("username", cfg.StorageConfig.Username),
+		slog.String("dbname", cfg.StorageConfig.DBName),
+		slog.String("sslmode", cfg.StorageConfig.SSLMode),
+		slog.String("env", cfg.Env))
 
 	services := service.NewService(storageInit)
-	logg.Info("service created")
+	logg.Debug("service created")
 
 	handlers := handler.NewHandler(services, logg)
-	logg.Info("handler created")
+	logg.Debug("handler created")
 
 	srv := http.Server{
 		Addr:         cfg.Address + ":" + strconv.Itoa(cfg.HTTPServer.Port),
@@ -57,7 +83,7 @@ func main() {
 	}
 
 	go func() {
-		logg.Info("server is listening", slog.String("address", cfg.Address+":"+strconv.Itoa(cfg.HTTPServer.Port)))
+		logg.Debug("server is listening", slog.String("address", cfg.Address+":"+strconv.Itoa(cfg.HTTPServer.Port)))
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			logg.Error("failed to start server", err)
 		}
@@ -84,7 +110,24 @@ func main() {
 	logg.Info("server exiting")
 }
 
-func setupPrettySlogLocal() *slog.Logger {
+func setupLogger(env string) *slog.Logger {
+	var log *slog.Logger
+	switch env {
+	case envLocal:
+		log = setupPrettySlog()
+	case envDevelopment:
+		log = slog.New(
+			slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelDebug}),
+		)
+	case envProduction:
+		log = slog.New(
+			slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
+	}
+
+	return log
+}
+
+func setupPrettySlog() *slog.Logger {
 	opts := slogpretty.PrettyHandlersOptions{
 		SlogOpts: &slog.HandlerOptions{
 			Level: slog.LevelDebug,
@@ -96,6 +139,14 @@ func setupPrettySlogLocal() *slog.Logger {
 	return slog.New(handlerLog)
 }
 
-// TODO: make method for getting NBA teams (11.05.25)
 // TODO: Necesito hacer un Tableau para equipos deportivos favoritos de los usuarios (11.05.25)
+// 		нужно исправить и добавить проверку уникальности
 // TODO: Think about errores when the query is empty. GET TEAMS IN STORAGE (13.06.2025)
+
+// TODO: dev/prod aren't debugged (23.10.2025)
+// TODO: fix env_prod (.env)
+
+// TODO[MAIN]: make the getter request_list_admins with "limit"
+
+// TODO: in SrvTTVGo\internal\service\auth.go may be error "empty env value"
+//		i should fix it making a check for empty env value

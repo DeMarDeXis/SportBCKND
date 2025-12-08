@@ -1,0 +1,505 @@
+basePath: /
+definitions:
+  authorization.signInInput:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  httplib.ErrorResponseExample:
+    description: Error response
+    properties:
+      message:
+        example: invalid credentials
+        type: string
+    type: object
+  model.Admin:
+    properties:
+      created_at:
+        type: string
+      email:
+        example: <@EMAIL>
+        type: string
+      last_name:
+        example: Marston
+        type: string
+      phone_number:
+        example: +7(999)999-99-99
+        type: string
+      tg_chat_id:
+        type: integer
+      tg_username:
+        example: '@JanPtachek'
+        type: string
+    type: object
+  model.NHLScheduleOutput:
+    properties:
+      attendance:
+        type: integer
+      created_at:
+        type: string
+      date_game:
+        description: ID           int       `db:"id"`
+        type: string
+      game_duration:
+        type: string
+      home_score:
+        type: integer
+      home_team:
+        type: string
+      is_overtime:
+        type: boolean
+      notes:
+        type: string
+      time_game:
+        type: string
+      updated_at:
+        type: string
+      venue:
+        type: string
+      visitor_score:
+        type: integer
+      visitor_team:
+        type: string
+    type: object
+  model.NHLTeamsOutput:
+    properties:
+      abbr:
+        type: string
+      conference:
+        type: string
+      division:
+        type: string
+      id:
+        type: integer
+      img_url:
+        type: string
+      name:
+        type: string
+    type: object
+  model.PlayerInfoOutput:
+    properties:
+      acquired:
+        description: '[6]'
+        type: string
+      age:
+        description: '[5]'
+        type: string
+      birthplace:
+        description: '[7]'
+        type: string
+      id:
+        type: integer
+      injured:
+        description: 'find: img'
+        type: boolean
+      name:
+        description: '[1]'
+        type: string
+      number:
+        description: '[0]'
+        type: string
+      position:
+        description: '[3]'
+        type: string
+      role:
+        description: '[8]'
+        type: string
+      s/f:
+        description: '[4]'
+        type: string
+      surname:
+        description: '[2]'
+        type: string
+    type: object
+  model.TeamRosterDBOutput:
+    properties:
+      id_team:
+        description: Added ID field
+        type: integer
+      name:
+        type: string
+      roster:
+        items:
+          $ref: '#/definitions/model.PlayerInfoOutput'
+        type: array
+    type: object
+  model.User:
+    properties:
+      name:
+        example: John
+        type: string
+      password:
+        example: RedDeadRedemption20162022
+        type: string
+      role:
+        type: string
+      username:
+        example: JohnMarstonRDR2
+        type: string
+    type: object
+  model.UserAdminData:
+    properties:
+      admin_info:
+        $ref: '#/definitions/model.Admin'
+      user_info:
+        $ref: '#/definitions/model.User'
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: This is a sport teams API server. [NHL, NBA, NFL, MLB]
+  title: SportThunder API
+  version: "1.0"
+paths:
+  /app/favourite_teams/add_team/{id}:
+    post:
+      consumes:
+      - application/json
+      description: Add team to favourite list for user, which is authenticated
+      parameters:
+      - description: Team ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Add team to favourite list
+      tags:
+      - favourite
+  /app/favourite_teams/del_team/{id}:
+    post:
+      consumes:
+      - application/json
+      description: Delete team from favourite list for user, which is authenticated
+      parameters:
+      - description: Team ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Delete team from favourite list
+      tags:
+      - favourite
+  /app/favourite_teams/get_teams:
+    get:
+      consumes:
+      - application/json
+      description: Get all favourite teams for user, which is authenticated
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.NHLTeamsOutput'
+            type: array
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get all favourite teams using user ID
+      tags:
+      - favourite
+  /app/nhl/players:
+    get:
+      description: Get all players with all their data. Require JWT token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.TeamRosterDBOutput'
+            type: array
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get All Players
+      tags:
+      - NHL
+  /app/nhl/schedule:
+    get:
+      description: get token for account
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.NHLScheduleOutput'
+            type: array
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get NHL Schedule
+      tags:
+      - NHL
+  /app/nhl/schedule/last/{id}:
+    get:
+      description: get token for account
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.NHLScheduleOutput'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get Last NHL Schedule
+      tags:
+      - NHL
+  /app/nhl/team/{id}:
+    get:
+      description: Get only !ONE! NHL Team with all his data
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.NHLTeamsOutput'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get NHL Team
+      tags:
+      - NHL
+  /app/nhl/team/{id}/roster:
+    get:
+      description: Get roster by team's ID. Require JWT token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.TeamRosterDBOutput'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get Roster By Team's ID
+      tags:
+      - NHL
+  /app/nhl/team/{id}/schedule:
+    get:
+      description: Get schedule by team's ID. Require JWT token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.NHLScheduleOutput'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get Schedule By Team's ID
+      tags:
+      - NHL
+  /app/nhl/teams:
+    get:
+      description: Get All NHL Teams with all their data
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.NHLTeamsOutput'
+            type: array
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: Get All NHL Teams
+      tags:
+      - NHL
+  /auth/admin/admin_actions/get_all_requests:
+    get:
+      consumes:
+      - application/json
+      description: get all user request to change admin status(role)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.UserAdminData'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: GetAllAdminRequests
+      tags:
+      - Authorization
+  /auth/admin/c_rqst_admin_queue:
+    post:
+      consumes:
+      - application/json
+      description: create request to admin queue
+      parameters:
+      - description: admin info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.Admin'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: CreateRequestToAdminQueue
+      tags:
+      - Authorization
+  /auth/sign-in:
+    post:
+      consumes:
+      - application/json
+      description: get token for account
+      parameters:
+      - description: Credentials
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/authorization.signInInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: SignIn
+      tags:
+      - Authorization
+  /auth/sign-up:
+    post:
+      consumes:
+      - application/json
+      description: create account in system
+      parameters:
+      - description: account info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
+      summary: SignUp
+      tags:
+      - Authorization
+swagger: "2.0"

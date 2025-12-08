@@ -1,0 +1,757 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This is a sport teams API server. [NHL, NBA, NFL, MLB]",
+        "title": "SportThunder API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/app/favourite_teams/add_team/{id}": {
+            "post": {
+                "description": "Add team to favourite list for user, which is authenticated",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "favourite"
+                ],
+                "summary": "Add team to favourite list",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Team ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/favourite_teams/del_team/{id}": {
+            "post": {
+                "description": "Delete team from favourite list for user, which is authenticated",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "favourite"
+                ],
+                "summary": "Delete team from favourite list",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Team ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/favourite_teams/get_teams": {
+            "get": {
+                "description": "Get all favourite teams for user, which is authenticated",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "favourite"
+                ],
+                "summary": "Get all favourite teams using user ID",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.NHLTeamsOutput"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/players": {
+            "get": {
+                "description": "Get all players with all their data. Require JWT token",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get All Players",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.TeamRosterDBOutput"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/schedule": {
+            "get": {
+                "description": "get token for account",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get NHL Schedule",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.NHLScheduleOutput"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/schedule/last/{id}": {
+            "get": {
+                "description": "get token for account",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get Last NHL Schedule",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.NHLScheduleOutput"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/team/{id}": {
+            "get": {
+                "description": "Get only !ONE! NHL Team with all his data",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get NHL Team",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.NHLTeamsOutput"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/team/{id}/roster": {
+            "get": {
+                "description": "Get roster by team's ID. Require JWT token",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get Roster By Team's ID",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.TeamRosterDBOutput"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/team/{id}/schedule": {
+            "get": {
+                "description": "Get schedule by team's ID. Require JWT token",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get Schedule By Team's ID",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.NHLScheduleOutput"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/app/nhl/teams": {
+            "get": {
+                "description": "Get All NHL Teams with all their data",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "NHL"
+                ],
+                "summary": "Get All NHL Teams",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.NHLTeamsOutput"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/admin/admin_actions/get_all_requests": {
+            "get": {
+                "description": "get all user request to change admin status(role)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authorization"
+                ],
+                "summary": "GetAllAdminRequests",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.UserAdminData"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/admin/c_rqst_admin_queue": {
+            "post": {
+                "description": "create request to admin queue",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authorization"
+                ],
+                "summary": "CreateRequestToAdminQueue",
+                "parameters": [
+                    {
+                        "description": "admin info",
+                        "name": "input",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.Admin"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/sign-in": {
+            "post": {
+                "description": "get token for account",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authorization"
+                ],
+                "summary": "SignIn",
+                "parameters": [
+                    {
+                        "description": "Credentials",
+                        "name": "input",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/authorization.signInInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/sign-up": {
+            "post": {
+                "description": "create account in system",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authorization"
+                ],
+                "summary": "SignUp",
+                "parameters": [
+                    {
+                        "description": "account info",
+                        "name": "input",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.User"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "authorization.signInInput": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "httplib.ErrorResponseExample": {
+            "description": "Error response",
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string",
+                    "example": "invalid credentials"
+                }
+            }
+        },
+        "model.Admin": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "\u003c@EMAIL\u003e"
+                },
+                "last_name": {
+                    "type": "string",
+                    "example": "Marston"
+                },
+                "phone_number": {
+                    "type": "string",
+                    "example": "+7(999)999-99-99"
+                },
+                "tg_chat_id": {
+                    "type": "integer"
+                },
+                "tg_username": {
+                    "type": "string",
+                    "example": "@JanPtachek"
+                }
+            }
+        },
+        "model.NHLScheduleOutput": {
+            "type": "object",
+            "properties": {
+                "attendance": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "date_game": {
+                    "description": "ID           int       `db:\"id\"`",
+                    "type": "string"
+                },
+                "game_duration": {
+                    "type": "string"
+                },
+                "home_score": {
+                    "type": "integer"
+                },
+                "home_team": {
+                    "type": "string"
+                },
+                "is_overtime": {
+                    "type": "boolean"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "time_game": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "venue": {
+                    "type": "string"
+                },
+                "visitor_score": {
+                    "type": "integer"
+                },
+                "visitor_team": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.NHLTeamsOutput": {
+            "type": "object",
+            "properties": {
+                "abbr": {
+                    "type": "string"
+                },
+                "conference": {
+                    "type": "string"
+                },
+                "division": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "img_url": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PlayerInfoOutput": {
+            "type": "object",
+            "properties": {
+                "acquired": {
+                    "description": "[6]",
+                    "type": "string"
+                },
+                "age": {
+                    "description": "[5]",
+                    "type": "string"
+                },
+                "birthplace": {
+                    "description": "[7]",
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "injured": {
+                    "description": "find: img",
+                    "type": "boolean"
+                },
+                "name": {
+                    "description": "[1]",
+                    "type": "string"
+                },
+                "number": {
+                    "description": "[0]",
+                    "type": "string"
+                },
+                "position": {
+                    "description": "[3]",
+                    "type": "string"
+                },
+                "role": {
+                    "description": "[8]",
+                    "type": "string"
+                },
+                "s/f": {
+                    "description": "[4]",
+                    "type": "string"
+                },
+                "surname": {
+                    "description": "[2]",
+                    "type": "string"
+                }
+            }
+        },
+        "model.TeamRosterDBOutput": {
+            "type": "object",
+            "properties": {
+                "id_team": {
+                    "description": "Added ID field",
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "roster": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.PlayerInfoOutput"
+                    }
+                }
+            }
+        },
+        "model.User": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "example": "John"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "RedDeadRedemption20162022"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string",
+                    "example": "JohnMarstonRDR2"
+                }
+            }
+        },
+        "model.UserAdminData": {
+            "type": "object",
+            "properties": {
+                "admin_info": {
+                    "$ref": "#/definitions/model.Admin"
+                },
+                "user_info": {
+                    "$ref": "#/definitions/model.User"
+                }
+            }
+        }
+    }
+}
