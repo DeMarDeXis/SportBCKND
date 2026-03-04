@@ -179,10 +179,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Add team to favourite list
       tags:
       - favourite
@@ -209,10 +215,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Delete team from favourite list
       tags:
       - favourite
@@ -230,10 +242,16 @@ paths:
             items:
               $ref: '#/definitions/model.NHLTeamsOutput'
             type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get all favourite teams using user ID
       tags:
       - favourite
@@ -249,10 +267,16 @@ paths:
             items:
               $ref: '#/definitions/model.TeamRosterDBOutput'
             type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get All Players
       tags:
       - NHL
@@ -268,10 +292,16 @@ paths:
             items:
               $ref: '#/definitions/model.NHLScheduleOutput'
             type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get NHL Schedule
       tags:
       - NHL
@@ -291,10 +321,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get Last NHL Schedule
       tags:
       - NHL
@@ -312,10 +348,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get NHL Team
       tags:
       - NHL
@@ -335,10 +377,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get Roster By Team's ID
       tags:
       - NHL
@@ -358,10 +406,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get Schedule By Team's ID
       tags:
       - NHL
@@ -377,10 +431,16 @@ paths:
             items:
               $ref: '#/definitions/model.NHLTeamsOutput'
             type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: Get All NHL Teams
       tags:
       - NHL
@@ -402,10 +462,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: GetAllAdminRequests
       tags:
       - Authorization
@@ -433,10 +499,16 @@ paths:
           description: Bad request
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httplib.ErrorResponseExample'
         "500":
           description: Internal error
           schema:
             $ref: '#/definitions/httplib.ErrorResponseExample'
+      security:
+      - BearerAuth: []
       summary: CreateRequestToAdminQueue
       tags:
       - Authorization
@@ -502,4 +574,12 @@ paths:
       summary: SignUp
       tags:
       - Authorization
+schemes:
+- http
+securityDefinitions:
+  BearerAuth:
+    description: 'Enter JWT token with prefix "Bearer ", example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."'
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

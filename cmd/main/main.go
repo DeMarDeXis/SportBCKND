@@ -32,6 +32,12 @@ const (
 // @description This is a sport teams API server. [NHL, NBA, NFL, MLB]
 // @host localhost:8080
 // @BasePath /
+// @schemes http
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Enter JWT token with prefix "Bearer ", example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 func main() {
 	// ParseFlag
 	var configPath = flag.String("config", "", "Path to config file(ex: -config=config/**configName**.yaml")
@@ -139,9 +145,7 @@ func setupPrettySlog() *slog.Logger {
 	return slog.New(handlerLog)
 }
 
-// TODO: Necesito hacer un Tableau para equipos deportivos favoritos de los usuarios (11.05.25)
-// 		нужно исправить и добавить проверку уникальности
-// TODO: Think about errores when the query is empty. GET TEAMS IN STORAGE (13.06.2025)
+// TODO: Think about errores when the query is empty. GET TEAMS IN STORAGE (13.06.2025) // check it
 
 // TODO: dev/prod aren't debugged (23.10.2025)
 // TODO: fix env_prod (.env)

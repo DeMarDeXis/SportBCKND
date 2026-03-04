@@ -17,6 +17,11 @@ const docTemplate = `{
     "paths": {
         "/app/favourite_teams/add_team/{id}": {
             "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Add team to favourite list for user, which is authenticated",
                 "consumes": [
                     "application/json"
@@ -51,6 +56,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -62,6 +73,11 @@ const docTemplate = `{
         },
         "/app/favourite_teams/del_team/{id}": {
             "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Delete team from favourite list for user, which is authenticated",
                 "consumes": [
                     "application/json"
@@ -96,6 +112,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -107,6 +129,11 @@ const docTemplate = `{
         },
         "/app/favourite_teams/get_teams": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get all favourite teams for user, which is authenticated",
                 "consumes": [
                     "application/json"
@@ -128,6 +155,12 @@ const docTemplate = `{
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -139,6 +172,11 @@ const docTemplate = `{
         },
         "/app/nhl/players": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get all players with all their data. Require JWT token",
                 "produces": [
                     "application/json"
@@ -157,6 +195,12 @@ const docTemplate = `{
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -168,6 +212,11 @@ const docTemplate = `{
         },
         "/app/nhl/schedule": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "get token for account",
                 "produces": [
                     "application/json"
@@ -186,6 +235,12 @@ const docTemplate = `{
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -197,6 +252,11 @@ const docTemplate = `{
         },
         "/app/nhl/schedule/last/{id}": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "get token for account",
                 "produces": [
                     "application/json"
@@ -221,6 +281,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -232,6 +298,11 @@ const docTemplate = `{
         },
         "/app/nhl/team/{id}": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get only !ONE! NHL Team with all his data",
                 "produces": [
                     "application/json"
@@ -253,6 +324,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -264,6 +341,11 @@ const docTemplate = `{
         },
         "/app/nhl/team/{id}/roster": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get roster by team's ID. Require JWT token",
                 "produces": [
                     "application/json"
@@ -288,6 +370,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -299,6 +387,11 @@ const docTemplate = `{
         },
         "/app/nhl/team/{id}/schedule": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get schedule by team's ID. Require JWT token",
                 "produces": [
                     "application/json"
@@ -323,6 +416,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -334,6 +433,11 @@ const docTemplate = `{
         },
         "/app/nhl/teams": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "Get All NHL Teams with all their data",
                 "produces": [
                     "application/json"
@@ -352,6 +456,12 @@ const docTemplate = `{
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -363,6 +473,11 @@ const docTemplate = `{
         },
         "/auth/admin/admin_actions/get_all_requests": {
             "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "get all user request to change admin status(role)",
                 "consumes": [
                     "application/json"
@@ -390,6 +505,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
                     "500": {
                         "description": "Internal error",
                         "schema": {
@@ -401,6 +522,11 @@ const docTemplate = `{
         },
         "/auth/admin/c_rqst_admin_queue": {
             "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
                 "description": "create request to admin queue",
                 "consumes": [
                     "application/json"
@@ -433,6 +559,12 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httplib.ErrorResponseExample"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
                         "schema": {
                             "$ref": "#/definitions/httplib.ErrorResponseExample"
                         }
@@ -759,6 +891,14 @@ const docTemplate = `{
                 }
             }
         }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "Enter JWT token with prefix \"Bearer \", example: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\"",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
     }
 }`
 
@@ -767,7 +907,7 @@ var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
 	Host:             "localhost:8080",
 	BasePath:         "/",
-	Schemes:          []string{},
+	Schemes:          []string{"http"},
 	Title:            "SportThunder API",
 	Description:      "This is a sport teams API server. [NHL, NBA, NFL, MLB]",
 	InfoInstanceName: "swagger",

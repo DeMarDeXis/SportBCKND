@@ -76,9 +76,9 @@ func (h *Handler) InitRoutes(logg *slog.Logger) chi.Router {
 		r.Use(h.userIdentity)
 		// It's block has been described in the comment
 		r.Route("/favourite_teams", func(routeFavourite chi.Router) {
-			routeFavourite.Post("/add_team/{id}", h.addTeamFavourite)      // TODO: test
-			routeFavourite.Delete("/del_team/{id}", h.deleteTeamFavourite) // TODO: test
-			routeFavourite.Get("/get_teams", h.getFavouriteTeamsByUser)    // TODO: test
+			routeFavourite.Post("/add_team/{id}", h.addTeamFavourite)
+			routeFavourite.Delete("/del_team/{id}", h.deleteTeamFavourite)
+			routeFavourite.Get("/get_teams", h.getFavouriteTeamsByUser)
 		})
 		r.Route("/nhl", func(nhlRout chi.Router) {
 			nhlRout.Get("/teams", h.nhlHTTPMethods.GetNHLTeams)

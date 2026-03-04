@@ -9,7 +9,8 @@ import (
 )
 
 const (
-	authHeader = "Authorization"
+	authHeader       = "Authorization"
+	prefixAuthHeader = "Bearer"
 )
 
 // userIdentity it's func for check user identity using JWTtoken
@@ -21,13 +22,18 @@ func (h *Handler) userIdentity(next http.Handler) http.Handler {
 			return
 		}
 
-		headerParts := strings.Split(header, " ")
-		if len(headerParts) != 2 {
+		//headerParts := strings.Split(header, " ")
+		//if len(headerParts) != 2 {
+		//	httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, "invalid auth header")
+		//	return
+		//}
+		if !strings.HasPrefix(header, prefixAuthHeader) {
 			httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, "invalid auth header")
 			return
 		}
+		token := strings.TrimSpace(strings.TrimPrefix(header, prefixAuthHeader))
 
-		tokenInfo, err := h.service.Auth.ParseToken(headerParts[1])
+		tokenInfo, err := h.service.Auth.ParseToken(token)
 		if err != nil {
 			httplib.NewErrorResponse(w, h.logg, http.StatusUnauthorized, err.Error())
 			return
@@ -36,7 +42,8 @@ func (h *Handler) userIdentity(next http.Handler) http.Handler {
 		h.logg.Debug("userIdentity middleware",
 			slog.Int("user_id", tokenInfo.UserID),
 			slog.String("user_role", tokenInfo.UserRole),
-			slog.String("token", headerParts[1][:10]+"..."))
+			//slog.String("token", headerParts[1][:10]+"..."))
+			slog.String("token", token))
 
 		//r.Header.Set(userCtx, strconv.Itoa(userID))
 		ctx := context.WithValue(r.Context(), httplib.UserIDKeyCTX, tokenInfo.UserID)

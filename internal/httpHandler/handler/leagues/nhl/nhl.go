@@ -25,8 +25,10 @@ func New(service service.NHLList, logg *slog.Logger) *NationalHockeyLeagueHTTP {
 // @Summary Get All NHL Teams
 // @Description Get All NHL Teams with all their data
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.NHLTeamsOutput
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/teams [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLTeams(w http.ResponseWriter, r *http.Request) {
@@ -44,9 +46,11 @@ func (h *NationalHockeyLeagueHTTP) GetNHLTeams(w http.ResponseWriter, r *http.Re
 // @Summary Get NHL Team
 // @Description Get only !ONE! NHL Team with all his data
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} model.NHLTeamsOutput
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id} [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLTeam(w http.ResponseWriter, r *http.Request) {
@@ -70,8 +74,10 @@ func (h *NationalHockeyLeagueHTTP) GetNHLTeam(w http.ResponseWriter, r *http.Req
 // @Summary Get All Players
 // @Description Get all players with all their data. Require JWT token
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.TeamRosterDBOutput
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/players [get]
 func (h *NationalHockeyLeagueHTTP) GetPlayers(w http.ResponseWriter, r *http.Request) {
@@ -89,9 +95,11 @@ func (h *NationalHockeyLeagueHTTP) GetPlayers(w http.ResponseWriter, r *http.Req
 // @Summary Get Roster By Team's ID
 // @Description Get roster by team's ID. Require JWT token
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.TeamRosterDBOutput
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id}/roster [get]
 func (h *NationalHockeyLeagueHTTP) GetPlayersByTeam(w http.ResponseWriter, r *http.Request) {
@@ -115,8 +123,10 @@ func (h *NationalHockeyLeagueHTTP) GetPlayersByTeam(w http.ResponseWriter, r *ht
 // @Summary Get NHL Schedule
 // @Description get token for account
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/schedule [get]
 func (h *NationalHockeyLeagueHTTP) GetNHLSchedule(w http.ResponseWriter, r *http.Request) {
@@ -134,9 +144,11 @@ func (h *NationalHockeyLeagueHTTP) GetNHLSchedule(w http.ResponseWriter, r *http
 // @Summary Get Schedule By Team's ID
 // @Description Get schedule by team's ID. Require JWT token
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/team/{id}/schedule [get]
 func (h *NationalHockeyLeagueHTTP) GetScheduleByTeam(w http.ResponseWriter, r *http.Request) {
@@ -160,9 +172,11 @@ func (h *NationalHockeyLeagueHTTP) GetScheduleByTeam(w http.ResponseWriter, r *h
 // @Summary Get Last NHL Schedule
 // @Description get token for account
 // @Tags NHL
+// @Security BearerAuth
 // @Produce json
 // @Success 200 {object} []model.NHLScheduleOutput
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/nhl/schedule/last/{id} [get]
 func (h *NationalHockeyLeagueHTTP) GetLastNHLSchedule(w http.ResponseWriter, r *http.Request) {

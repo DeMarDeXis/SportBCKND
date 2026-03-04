@@ -94,11 +94,13 @@ func (ah *AuthHTTP) SignIn(w http.ResponseWriter, r *http.Request) {
 // @Summary CreateRequestToAdminQueue
 // @Description create request to admin queue
 // @Tags Authorization
+// @Security BearerAuth
 // @Accept json
 // @Produce json
 // @Param input body model.Admin true "admin info"
 // @Success 200 {object} map[string]interface{}
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /auth/admin/c_rqst_admin_queue [post]
 func (ah *AuthHTTP) CreateRequestToAdminQueue(w http.ResponseWriter, r *http.Request) {
@@ -135,10 +137,12 @@ func (ah *AuthHTTP) CreateRequestToAdminQueue(w http.ResponseWriter, r *http.Req
 // @Summary GetAllAdminRequests
 // @Description get all user request to change admin status(role)
 // @Tags Authorization
+// @Security BearerAuth
 // @Accept json
 // @Produce json
 // @Success 200 {object} []model.UserAdminData
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /auth/admin/admin_actions/get_all_requests [get]
 func (ah *AuthHTTP) GetAllAdminRequests(w http.ResponseWriter, r *http.Request) {

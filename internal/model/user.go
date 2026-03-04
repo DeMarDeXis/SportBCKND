@@ -2,9 +2,6 @@ package model
 
 import (
 	"errors"
-	"fmt"
-	"os"
-	"strconv"
 	"time"
 )
 
@@ -43,34 +40,6 @@ func (a Admin) Validate() error {
 	}
 
 	return nil
-}
-
-// OwnerValidate checks if the admin user is the system owner by comparing Telegram ID and username
-// against environment variables. This function verifies ownership through two possible conditions:
-// 1. Direct match with TG_OWNER_ID environment variable
-// 2. Combined match of TG_USERNAME_UNIQUE and TG_ID environment variables
-// Returns nil if owner verification passes, otherwise returns an error.
-// TODO: Replace debug error message with standardized error format
-// TODO: Add support for multiple admin IDs instead of hardcoded values
-// TODO: Refactor complex conditional logic into separate validation methods
-// TODO: Add audit logging for owner validation attempts
-// TODO: Implement RBAC system for more granular permission management
-func (a Admin) OwnerValidate() error {
-	const op = "internal.model.user.go"
-
-	tgOwnerID, err := strconv.ParseInt(os.Getenv("TG_OWNER_ID"), 10, 64)
-	if err != nil {
-		return fmt.Errorf("operation: %s, error: %v", op, err)
-	}
-	tgID, err := strconv.ParseInt(os.Getenv("TG_ID"), 10, 64)
-	if err != nil {
-		return fmt.Errorf("operation: %s, error: %v", op, err)
-	}
-	if a.TgID == tgOwnerID || a.TgUsername == os.Getenv("TG_USERNAME_UNIQUE") && a.TgID == tgID {
-		return nil
-	}
-
-	return errors.New(errorUserWrapper + "invalid input data for owner. Ты не овнер, понял?[DEBUG]")
 }
 
 type UserAdminData struct {

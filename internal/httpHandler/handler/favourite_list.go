@@ -14,9 +14,11 @@ import (
 // @Tags favourite
 // @Accept json
 // @Produce json
+// @Security BearerAuth
 // @Param id path int true "Team ID"
 // @Success 200 {object} map[string]interface{}
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/favourite_teams/add_team/{id} [post]
 func (h *Handler) addTeamFavourite(w http.ResponseWriter, r *http.Request) {
@@ -40,7 +42,7 @@ func (h *Handler) addTeamFavourite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Conent-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	response := map[string]interface{}{"id": createTeamID}
 	json.NewEncoder(w).Encode(response)
@@ -51,9 +53,11 @@ func (h *Handler) addTeamFavourite(w http.ResponseWriter, r *http.Request) {
 // @Tags favourite
 // @Accept json
 // @Produce json
+// @Security BearerAuth
 // @Param id path int true "Team ID"
 // @Success 200 {object} map[string]interface{}
 // @Failure 400 {object} httplib.ErrorResponseExample "Bad request"
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/favourite_teams/del_team/{id} [post]
 func (h *Handler) deleteTeamFavourite(w http.ResponseWriter, r *http.Request) {
@@ -77,7 +81,7 @@ func (h *Handler) deleteTeamFavourite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Conent-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	response := map[string]interface{}{"id": deletedTeamID}
 	json.NewEncoder(w).Encode(response)
@@ -88,7 +92,9 @@ func (h *Handler) deleteTeamFavourite(w http.ResponseWriter, r *http.Request) {
 // @Tags favourite
 // @Accept json
 // @Produce json
+// @Security BearerAuth
 // @Success 200 {object} []model.NHLTeamsOutput
+// @Failure 401 {object} httplib.ErrorResponseExample "Unauthorized"
 // @Failure 500 {object} httplib.ErrorResponseExample "Internal error"
 // @Router /app/favourite_teams/get_teams [get]
 func (h *Handler) getFavouriteTeamsByUser(w http.ResponseWriter, r *http.Request) {
@@ -104,7 +110,7 @@ func (h *Handler) getFavouriteTeamsByUser(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	w.Header().Set("Conent-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(teams)
 }
